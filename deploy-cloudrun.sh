@@ -69,8 +69,10 @@ gcloud run deploy "$SERVICE" \
     --region "$REGION" \
     --project "$PROJECT" \
     --allow-unauthenticated \
-    --set-env-vars "MCP_HTTP_MODE=1,SERVER_URL=$SERVICE_URL" \
-    --set-secrets "MCP_AUTH_TOKEN=${SECRET_NAME}:latest"
+    --update-env-vars "MCP_HTTP_MODE=1,SERVER_URL=$SERVICE_URL" \
+    --update-secrets "MCP_AUTH_TOKEN=${SECRET_NAME}:latest"
+    # NB: --update-* merges. --set-* would REPLACE the whole environment and
+    # silently drop HUCKLEBERRY_EMAIL / HUCKLEBERRY_PASSWORD.
 
 # --- verify ------------------------------------------------------------------
 echo
